@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English Diagnostic — Students for a Better Future</title>
+<title>FET English Diagnostic — Students for a Better Future</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rethink+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -23,7 +23,7 @@
   --radius: 10px;
   --radius-lg: 16px;
 }
-body { font-family: 'Rethink Sans', sans-serif; background: #f0f0f0; color: var(--text); min-height: 100dvh; }
+body { font-family: 'Rethink Sans', sans-serif; background: #f0f0f0; color: var(--text); min-height: 100vh; }
 .shell { max-width: 700px; margin: 0 auto; padding: 0 1rem 5rem; background: #f0f0f0; }
 
 .header-band { background: var(--white); margin: 0 -1rem 2rem; padding: 1.25rem 2rem; display: flex; align-items: center; gap: 1.25rem; border-bottom: 1px solid var(--grey); }
@@ -49,38 +49,30 @@ h2 { font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.0
 .card-accent { border-top: 4px solid var(--red); }
 
 label { font-size: 13px; color: var(--text2); display: block; margin-bottom: 6px; font-weight: 600; }
-input[type=text], select { width: 100%; padding: 11px 14px; border: 1.5px solid var(--grey); border-radius: var(--radius); font-size: 16px; font-family: 'Rethink Sans', sans-serif; background: var(--white); color: var(--text); outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+input[type=text], select { width: 100%; padding: 11px 14px; border: 1.5px solid var(--grey); border-radius: var(--radius); font-size: 14px; font-family: 'Rethink Sans', sans-serif; background: var(--white); color: var(--text); outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
 input[type=text]:focus, select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(191,23,23,0.1); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
 .field-row.full { grid-template-columns: 1fr; }
 
-.carousel-wrap { position: relative; overflow: hidden; }
-.carousel-track { display: flex; transition: transform 0.35s cubic-bezier(.4,0,.2,1); will-change: transform; }
-.scale-card { background: var(--white); border: 1px solid var(--grey); border-radius: var(--radius-lg); padding: 1.5rem; border-left: 5px solid var(--red); min-width: 100%; box-sizing: border-box; }
+.scale-card { background: var(--white); border: 1px solid var(--grey); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1rem; border-left: 5px solid var(--red); }
 .scale-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); background: var(--black); padding: 3px 11px; border-radius: 99px; display: inline-block; margin-bottom: 12px; }
 .scale-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.04em; color: var(--black); margin-bottom: 6px; }
 .scale-sub { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 1.25rem; }
 .slider-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
-.slider-bubble { width: 50px; height: 50px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--white); flex-shrink: 0; transition: transform 0.15s; }
-.slider-bubble.pop { transform: scale(1.18); }
+.slider-bubble { width: 50px; height: 50px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--white); flex-shrink: 0; }
 input[type=range] { flex: 1; height: 5px; cursor: pointer; -webkit-appearance: none; appearance: none; background: var(--grey); border-radius: 99px; outline: none; }
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--red); border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--red); cursor: pointer; }
 .anchor-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); margin-top: 4px; }
 .anchor-row span:last-child { text-align: right; }
 .anchor-note { font-size: 12px; color: var(--text2); margin-top: 12px; padding: 8px 12px; background: var(--off); border-radius: var(--radius); border-left: 3px solid var(--grey); line-height: 1.5; font-style: italic; }
-.carousel-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 1.25rem; gap: 12px; }
-.carousel-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; flex: 1; }
-.carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--grey); transition: background 0.2s, transform 0.2s; cursor: pointer; border: none; padding: 0; }
-.carousel-dot.active { background: var(--red); transform: scale(1.3); }
-.carousel-counter { font-size: 12px; font-weight: 700; color: var(--text3); white-space: nowrap; letter-spacing: 0.04em; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 99px; border: 1.5px solid var(--grey); background: var(--white); color: var(--text2); cursor: pointer; transition: all 0.15s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.chip { font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 99px; border: 1.5px solid var(--grey); background: var(--white); color: var(--text2); cursor: pointer; transition: all 0.15s; }
 .chip:hover { border-color: var(--red); color: var(--red); }
 .chip.sel { background: var(--red); color: var(--white); border-color: var(--red); }
 
 .struggle-note-wrap { background: var(--red-pale); border-radius: var(--radius); padding: 1rem; margin-top: 10px; }
-textarea { width: 100%; border: 1.5px solid var(--grey); border-radius: var(--radius); padding: 9px 12px; font-size: 16px; font-family: 'Rethink Sans', sans-serif; color: var(--text); background: var(--white); resize: none; height: 68px; outline: none; }
+textarea { width: 100%; border: 1.5px solid var(--grey); border-radius: var(--radius); padding: 9px 12px; font-size: 13px; font-family: 'Rethink Sans', sans-serif; color: var(--text); background: var(--white); resize: none; height: 68px; outline: none; }
 textarea:focus { border-color: var(--red); }
 
 .quiz-meta { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text3); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -88,7 +80,7 @@ textarea:focus { border-color: var(--red); }
 .quiz-q { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.03em; color: var(--black); margin-bottom: 1rem; line-height: 1.35; }
 .passage { font-size: 13px; color: var(--text2); background: var(--off); border-left: 4px solid var(--red); padding: 12px 16px; margin-bottom: 1rem; line-height: 1.8; font-style: italic; }
 .options { display: flex; flex-direction: column; gap: 9px; }
-.opt-btn { text-align: left; padding: 12px 16px; border: 1.5px solid var(--grey); border-radius: var(--radius); background: var(--white); color: var(--text); font-size: 14px; font-family: 'Rethink Sans', sans-serif; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 12px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.opt-btn { text-align: left; padding: 12px 16px; border: 1.5px solid var(--grey); border-radius: var(--radius); background: var(--white); color: var(--text); font-size: 14px; font-family: 'Rethink Sans', sans-serif; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 12px; }
 .opt-btn:hover:not([disabled]) { border-color: var(--black); }
 .opt-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--off); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text2); flex-shrink: 0; }
 .opt-btn.correct { background: var(--off); border-color: var(--black); color: var(--black); }
@@ -103,7 +95,7 @@ textarea:focus { border-color: var(--red); }
 .feedback.correct { background: var(--off); color: var(--black); border-color: var(--black); }
 .feedback.wrong { background: var(--red-pale); color: var(--red-dark); border-color: var(--red); }
 
-.btn { display: inline-flex; align-items: center; gap: 6px; padding: 11px 24px; border-radius: var(--radius); border: 1.5px solid var(--grey); background: var(--white); color: var(--text); font-size: 14px; font-family: 'Rethink Sans', sans-serif; font-weight: 600; cursor: pointer; transition: all 0.15s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 11px 24px; border-radius: var(--radius); border: 1.5px solid var(--grey); background: var(--white); color: var(--text); font-size: 14px; font-family: 'Rethink Sans', sans-serif; font-weight: 600; cursor: pointer; transition: all 0.15s; }
 .btn:hover { background: var(--grey); }
 .btn.primary { background: var(--red); color: var(--white); border-color: var(--red); }
 .btn.primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
@@ -137,21 +129,6 @@ textarea:focus { border-color: var(--red); }
 .flag-item.amber .flag-name, .flag-item.amber .flag-detail { color: var(--text); }
 .flag-item.ok .flag-name, .flag-item.ok .flag-detail { color: var(--text2); }
 
-.save-banner { display:none; align-items:center; gap:12px; background:#f0faf4; border:1.5px solid #27ae60; border-radius:var(--radius-lg); padding:1rem 1.25rem; margin-bottom:1.25rem; }
-.save-banner.show { display:flex; animation:fadeUp 0.3s ease; }
-.save-banner.error { background:var(--red-pale); border-color:var(--red); }
-.save-icon { width:36px; height:36px; border-radius:50%; background:#27ae60; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:18px; }
-.save-banner.error .save-icon { background:var(--red); }
-.save-text strong { display:block; font-size:13px; font-weight:700; color:#1a7a42; }
-.save-text span { font-size:12px; color:#2e7d50; }
-.save-banner.error .save-text strong { color:var(--red-dark); }
-.save-banner.error .save-text span { color:var(--red-dark); }
-
-.setwork-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
-.setwork-block { background: var(--off); border-radius: var(--radius); padding: 1rem; border-left: 4px solid var(--red); }
-.setwork-block label { font-size: 12px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; font-weight: 700; margin-bottom: 8px; }
-.setwork-block input[type=text] { background: var(--white); }
-
 @media (max-width:520px) {
   .field-row { grid-template-columns:1fr; }
   .metric-grid { grid-template-columns:1fr; }
@@ -160,14 +137,11 @@ textarea:focus { border-color: var(--red); }
   .logo-wrap { width: 40px; height: 40px; }
   h2 { font-size: 26px; }
   .scale-name { font-size: 17px; }
-  .slider-bubble { width: 44px; height: 44px; font-size: 20px; }
-  .btn-row { flex-direction: column-reverse; gap: 8px; }
-  .btn-row .btn { width: 100%; justify-content: center; }
-  .btn { padding: 13px 18px; font-size: 14px; }
-  .opt-btn { font-size: 14px; padding: 12px 13px; }
+  .slider-bubble { width: 42px; height: 42px; font-size: 20px; }
+  .btn-row { gap: 8px; }
+  .btn { padding: 11px 18px; font-size: 13px; }
+  .opt-btn { font-size: 13px; padding: 10px 13px; }
   .metric-val { font-size: 34px; }
-  .fill-row { flex-direction: column; }
-  input[type=text], select, textarea { font-size: 16px; }
 }
 </style>
 </head>
@@ -187,11 +161,11 @@ textarea:focus { border-color: var(--red); }
 
   <div class="progress-track"><div class="progress-fill" id="progress" style="width:4%"></div></div>
 
-  <!-- STEP 1: STUDENT INFO -->
+  <!-- STEP 1 -->
   <div class="step active" id="step-1">
     <div class="step-pill"><span class="step-dot"></span>Let's get started</div>
     <h2>Welcome to your English diagnostic</h2>
-    <p class="sub">This takes about 20 minutes and helps your teacher understand exactly where to support you. <strong style="color:var(--black);">Everything you share here is to help you — not to judge you.</strong> Be as honest as you can. The more accurate your answers, the better we can guide your learning.</p>
+    <p class="sub">This takes about 15 minutes. Be honest — there are no right or wrong answers. We use this to understand where you are and how best to support you.</p>
     <div class="card card-accent">
       <div class="field-row">
         <div><label>First name</label><input type="text" id="fname" placeholder="e.g. Lerato"></div>
@@ -204,77 +178,12 @@ textarea:focus { border-color: var(--red); }
       <div class="field-row full">
         <div><label>School name</label><input type="text" id="tcode" placeholder="e.g. Bergvliet High School"></div>
       </div>
-      <div class="field-row">
-        <div>
-          <label>Your English mark last term (%)</label>
-          <input type="text" id="last-mark" placeholder="e.g. 62" inputmode="numeric" maxlength="3">
-        </div>
-        <div>
-          <label>How do you feel about that mark?</label>
-          <select id="mark-feeling">
-            <option value="">Select...</option>
-            <option value="happy">Happy with it</option>
-            <option value="ok">It was okay</option>
-            <option value="disappointed">Disappointed</option>
-            <option value="unsure">Not sure / didn't get it back</option>
-          </select>
-        </div>
-      </div>
     </div>
     <div class="btn-row"><button class="btn primary" onclick="goNext(1)">Begin &#8594;</button></div>
   </div>
 
-  <!-- STEP 2: SETWORKS -->
+  <!-- STEP 2 -->
   <div class="step" id="step-2">
-    <div class="step-pill"><span class="step-dot"></span>Your setworks</div>
-    <h2>Which setworks are you studying?</h2>
-    <p class="sub">Literature makes up a significant portion of your marks. Tell us which prescribed texts your class is working through this year — this helps us give you more targeted feedback.</p>
-    <div class="card">
-      <div class="setwork-grid">
-        <div class="setwork-block">
-          <label>Novel</label>
-          <input type="text" id="sw-novel" placeholder="e.g. To Kill a Mockingbird, Animal Farm, Lord of the Flies...">
-        </div>
-        <div class="setwork-block">
-          <label>Drama / Play</label>
-          <input type="text" id="sw-drama" placeholder="e.g. Othello, The Crucible, Romeo and Juliet...">
-        </div>
-        <div class="setwork-block">
-          <label>Poetry collection / Poems</label>
-          <input type="text" id="sw-poetry" placeholder="e.g. Sievert collection, prescribed anthology, specific poems...">
-        </div>
-      </div>
-    </div>
-    <div class="btn-row">
-      <button class="btn" onclick="goStep(1)">&#8592; Back</button>
-      <button class="btn primary" onclick="goNext(2)">Next &#8594;</button>
-    </div>
-  </div>
-
-  <!-- STEP 3: SELF-RATING SLIDERS -->
-  <div class="step" id="step-3">
-    <div class="step-pill"><span class="step-dot"></span>Self-assessment</div>
-    <h2>Rate yourself honestly</h2>
-    <p class="sub">One skill at a time &#8212; drag the slider, then tap Next. 1 = really struggling, 10 = very confident.</p>
-    <div class="carousel-wrap" id="slider-area">
-      <div class="carousel-track" id="carousel-track"></div>
-    </div>
-    <div class="carousel-nav">
-      <button class="btn" id="car-prev" onclick="carMove(-1)">&#8592;</button>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;">
-        <div class="carousel-dots" id="carousel-dots"></div>
-        <span class="carousel-counter" id="carousel-counter">1 / 10</span>
-      </div>
-      <button class="btn primary" id="car-next" onclick="carMove(1)">Next &#8594;</button>
-    </div>
-    <div class="btn-row">
-      <button class="btn" onclick="goStep(2)">&#8592; Back to setworks</button>
-      <button class="btn black" onclick="goNext(3)" id="slider-done-btn" style="display:none;">Continue &#8594;</button>
-    </div>
-  </div>
-
-  <!-- STEP 4: STRUGGLE FLAGS -->
-  <div class="step" id="step-4">
     <div class="step-pill"><span class="step-dot"></span>Before the quiz</div>
     <h2>Where do you feel most stuck?</h2>
     <p class="sub">Tap any areas that feel hard for you right now. If you want, tell us a bit more about why — this helps us understand you better.</p>
@@ -284,24 +193,24 @@ textarea:focus { border-color: var(--red); }
     </div>
     <div id="struggle-details"></div>
     <div class="btn-row">
-      <button class="btn" onclick="goStep(3)">&#8592; Back</button>
-      <button class="btn primary" onclick="goNext(4)">Start quiz &#8594;</button>
+      <button class="btn" onclick="goStep(1)">&#8592; Back</button>
+      <button class="btn primary" onclick="goNext(2)">Start quiz &#8594;</button>
     </div>
   </div>
 
-  <!-- STEP 5: QUIZ -->
-  <div class="step" id="step-5">
-    <div class="step-pill"><span class="step-dot"></span><span id="quiz-step-ind">Question 1 of 20</span></div>
+  <!-- STEP 3 -->
+  <div class="step" id="step-3">
+    <div class="step-pill"><span class="step-dot"></span><span id="quiz-step-ind">Question 1 of 15</span></div>
     <h2>Knowledge quiz</h2>
-    <p class="sub">Grade 10, 11 &amp; 12 questions — comprehension, grammar, literature, writing and language in context.</p>
+    <p class="sub">Blended Grade 10, 11 &amp; 12 questions — grammar, comprehension, vocabulary, literature and more.</p>
     <div id="quiz-area"></div>
     <div class="btn-row" id="quiz-btns" style="display:none;">
       <button class="btn primary" onclick="quizNext()">Next question &#8594;</button>
     </div>
   </div>
 
-  <!-- STEP 6: RESULTS OVERVIEW -->
-  <div class="step" id="step-6">
+  <!-- STEP 4 -->
+  <div class="step" id="step-4">
     <div class="step-pill"><span class="step-dot"></span>Your results</div>
     <div class="result-hero">
       <div class="result-avatar" id="result-initials">?</div>
@@ -312,184 +221,75 @@ textarea:focus { border-color: var(--red); }
     </div>
     <div class="metric-grid">
       <div class="metric"><div class="metric-label">Quiz score</div><div class="metric-val" id="quiz-score">—</div><div class="metric-sub" id="quiz-pct"></div></div>
-      <div class="metric"><div class="metric-label">Areas to work on</div><div class="metric-val" id="areas-to-work">—</div><div class="metric-sub" id="areas-sub">out of 10</div></div>
+      <div class="metric"><div class="metric-label">Areas to work on</div><div class="metric-val" id="areas-to-work">—</div><div class="metric-sub">out of 8</div></div>
     </div>
     <div class="chart-wrap">
       <h3>Quiz performance by area</h3>
-      <canvas id="quiz-bar" height="300"></canvas>
-    </div>
-    <div class="chart-wrap">
-      <h3>Self-rating vs quiz score</h3>
-      <canvas id="compare-bar" height="300"></canvas>
+      <canvas id="quiz-bar" height="260"></canvas>
     </div>
     <div class="btn-row">
-      <button class="btn primary" onclick="goStep(7)">See focus areas &#8594;</button>
+      <button class="btn primary" onclick="goStep(5)">See focus areas &#8594;</button>
     </div>
   </div>
 
-  <!-- STEP 7: FOCUS AREAS -->
-  <div class="step" id="step-7">
+  <!-- STEP 5 -->
+  <div class="step" id="step-5">
     <div class="step-pill"><span class="step-dot"></span>Focus areas</div>
     <h2>Where to focus</h2>
-    <p class="sub">Based on your quiz results, self-ratings, and what you flagged — here's where to direct your energy.</p>
-    <div class="save-banner" id="save-banner">
-      <div class="save-icon" id="save-icon">✓</div>
-      <div class="save-text">
-        <strong id="save-title">Results saved successfully</strong>
-        <span id="save-detail">Your teacher can now see your diagnostic results and will use them to plan support for you.</span>
-      </div>
-    </div>
+    <p class="sub">Based on your quiz results and what you flagged — here's where to direct your energy.</p>
     <div id="flags"></div>
-    <div class="section-head">Your setworks</div>
-    <div id="setwork-summary" class="card" style="margin-bottom:1rem;"></div>
     <div class="btn-row">
-      <button class="btn black" onclick="sendPrompt('My student just completed the SBF English FET diagnostic (Grades 10-12). Here are their results: ' + getResultsSummary())">Get recommendations &#8599;</button>
+      <button class="btn primary" onclick="goStep(6)">Finish &#8594;</button>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="step" id="step-6">
+    <div class="card card-accent" style="text-align:center;padding:2.5rem 1.5rem;">
+      <div style="font-size:40px;margin-bottom:1rem;">&#10003;</div>
+      <h2 style="margin-bottom:0.5rem;">You're done!</h2>
+      <p class="sub" style="margin-bottom:0;">Thanks for completing the diagnostic. Your results have been saved — we'll use them to support you better.</p>
     </div>
   </div>
 
 </div>
 <script>
 const COMPONENTS = [
-  { key:'paper1_comp', label:'Paper 1: Reading comprehension', tag:'P1', desc:'How well do you answer questions on unseen passages — literal, inferential, and critical? Do you score well on longer-answer comprehension questions?', anchor:'1 = I miss most of what the passage is asking · 10 = I analyse the writer\'s choices and evaluate their effect' },
-  { key:'paper1_summary', label:'Paper 1: Summary writing', tag:'P1', desc:'How well do you identify key points and write a concise, accurate summary in your own words within a word limit?', anchor:'1 = I copy chunks of text or miss key points · 10 = I select, condense and paraphrase with precision' },
-  { key:'paper1_lang', label:'Paper 1: Language structures & editing', tag:'P1', desc:'How confident are you with grammar in context — tense, voice, figures of speech, editing errors, contextual questions on language use?', anchor:'1 = I mix up grammar rules and lose many marks · 10 = I apply grammar rules accurately across all question types' },
-  { key:'paper2_poetry', label:'Paper 2: Poetry analysis', tag:'P2', desc:'How well do you analyse unseen and prescribed poems — identifying devices, explaining their effect, and linking form to meaning?', anchor:'1 = I just describe what the poem is about · 10 = I analyse how language, structure and tone create meaning' },
-  { key:'paper2_novel', label:'Paper 2: Novel study', tag:'P2', desc:'How well do you analyse your prescribed novel — character, plot, theme, conflict, narrative technique?', anchor:'1 = I struggle to go beyond retelling the plot · 10 = I write insightful analytical responses with textual evidence' },
-  { key:'paper2_drama', label:'Paper 2: Drama / play study', tag:'P2', desc:'How well do you respond to your prescribed play — dramatic techniques, characterisation, conflict, stage directions, themes?', anchor:'1 = I just retell what happens · 10 = I discuss dramatic craft with close textual reference' },
-  { key:'paper3_essay', label:'Paper 3: Essay writing (creative & discursive)', tag:'P3', desc:'How well do you plan and write extended essays — narrative, descriptive, argumentative, discursive, reflective?', anchor:'1 = I struggle to structure my ideas or develop them · 10 = I write purposefully with a strong voice and clear structure' },
-  { key:'paper3_transact', label:'Paper 3: Transactional writing', tag:'P3', desc:'How well do you write letters, reports, reviews, speeches, adverts, agendas, CVs? Do you know the correct format and register for each?', anchor:'1 = I regularly forget the format rules or get the register wrong · 10 = I adapt format and register confidently every time' },
-  { key:'oral_speaking', label:'Oral: prepared speech & debate', tag:'Oral', desc:'How confident are you in prepared oral presentations, debates, and formal discussions? Do you make your mark in oral assessments?', anchor:'1 = I freeze or read word for word · 10 = I engage my audience, structure my argument and hold my own' },
-  { key:'vocab_lang', label:'Vocabulary, spelling & word use', tag:'Vocab', desc:'How strong is your vocabulary for the FET phase — formal academic register, literary terms, contextual meaning, figures of speech?', anchor:'1 = I struggle with unfamiliar or formal words · 10 = I use precise, varied vocabulary appropriate to the task' }
+  { key:'oral_speaking', label:'Oral: speaking & discussion', tag:'Oral', desc:'Prepared speeches, debates, seminars, group discussions — speaking confidently with structure and persuasion.' },
+  { key:'oral_listening', label:'Oral: listening & comprehension', tag:'Oral', desc:'Understanding formal lectures, interviews, and media — picking up inference, tone, and implied meaning.' },
+  { key:'reading_comp', label:'Reading & viewing', tag:'Reading', desc:'Analysing complex literary and non-fiction texts — inference, author\'s purpose, tone, and visual texts.' },
+  { key:'grammar', label:'Language structures & conventions', tag:'Grammar', desc:'Advanced grammar — complex sentences, tense consistency, punctuation (semicolons, colons), register, and style.' },
+  { key:'essay_writing', label:'Essay writing', tag:'Writing', desc:'Argumentative, discursive, and reflective essays — constructing a clear thesis, developing a sustained argument, and writing with style.' },
+  { key:'transactional', label:'Transactional writing', tag:'Writing', desc:'Formal reports, CVs, media releases, business letters, proposals — correct format and appropriate register.' },
+  { key:'literature', label:'Literature', tag:'Literature', desc:'Analysing poetry, drama, and prose — themes, motifs, language, structure, and the writer\'s craft.' },
+  { key:'vocab', label:'Vocabulary & language use', tag:'Vocab', desc:'Connotation, denotation, register, academic vocabulary, etymology, and using language precisely and effectively.' }
 ];
 
 const QUESTIONS = [
-  // PAPER 1 — Comprehension
-  { id:'q1', grade:'G10+G11+G12', tag:'paper1_comp', type:'passage', meta:'Grade 10–12 · Reading comprehension',
-    passage:'The word "sustainable" has become so fashionable that it risks losing all meaning. Corporations print it on packaging. Politicians invoke it in speeches. Schools teach it as a virtue. Yet the uncomfortable reality is that most of what we call sustainable is simply less unsustainable — a marginal improvement dressed in reassuring language. True sustainability would require us to consume less, not to consume differently.',
-    q:'What is the writer\'s central argument in this passage?',
-    opts:['Sustainability is an important value that schools and governments should promote.','The word "sustainable" is used so widely that it has become meaningless and misleading.','Most products labelled sustainable are genuinely better for the environment.','Politicians and corporations are the only ones responsible for environmental problems.'],
-    ans:1, explain:'The writer argues that "sustainable" has become a fashionable buzzword that masks the fact that real sustainability would require consuming less — not just consuming "better".' },
-
-  { id:'q2', grade:'G11+G12', tag:'paper1_comp', type:'passage', meta:'Grade 11–12 · Inferential comprehension',
-    passage:'She arrived at the interview twenty minutes early, sat in a chair that faced the door, and folded her hands in her lap. The receptionist offered coffee. She declined. When the interviewer finally appeared — eight minutes late — she stood up, met his eyes, and extended her hand first.',
-    q:'What does the description of the woman\'s behaviour most strongly suggest?',
-    opts:['She was nervous and trying to hide it.','She was assertive and in control of the situation.','She was rude and impatient with the interviewer.','She disliked the interviewer from the start.'],
-    ans:1, explain:'Her actions — arriving early, sitting facing the door, declining an offer (suggesting focus), standing up and extending her hand first — all signal someone who is composed, confident and deliberate.' },
-
-  // PAPER 1 — Summary
-  { id:'q3', grade:'G10+G11+G12', tag:'paper1_summary', type:'mc', meta:'Grade 10–12 · Summary skills',
-    q:'Which of the following is the BEST practice when writing a summary?',
-    opts:['Copy the most interesting sentences directly from the text.','Rephrase the main points in your own words, keeping strictly to the word limit.','Include your own opinions on the topic to make the summary richer.','Use bullet points and headings to organise the information.'],
-    ans:1, explain:'A summary requires you to identify the main points and restate them in your own words. It must not include your opinion and must stay within the specified word count. Bullet points are generally not accepted unless specified.' },
-
-  // PAPER 1 — Language structures
-  { id:'q4', grade:'G10+G11+G12', tag:'paper1_lang', type:'mc', meta:'Grade 10–12 · Language in context',
-    q:'Identify the figure of speech in: "Life is a journey with no map."',
-    opts:['Simile','Metaphor','Personification','Hyperbole'],
-    ans:1, explain:'A metaphor directly equates two things (life IS a journey) without using "like" or "as". A simile would say "Life is like a journey."' },
-
-  { id:'q5', grade:'G11+G12', tag:'paper1_lang', type:'mc', meta:'Grade 11–12 · Language structures',
-    q:'Which sentence uses the CORRECT subjunctive mood?',
-    opts:['If she was here, she would help us.','If she were here, she would help us.','If she is here, she would help us.','If she will be here, she will help us.'],
-    ans:1, explain:'The subjunctive mood uses "were" (not "was") in hypothetical or contrary-to-fact conditionals. "If she were here..." is grammatically correct.' },
-
-  { id:'q6', grade:'G10+G11+G12', tag:'paper1_lang', type:'mc', meta:'Grade 10–12 · Editing',
-    q:'Which sentence contains an error?',
-    opts:['The committee has made its decision.','Neither the manager nor the staff were consulted.','The data suggests that sales have improved.','Everyone must bring their own lunch.'],
-    ans:1, explain:'"Neither...nor" with two singular nouns takes a singular verb: "Neither the manager nor the staff was consulted." When the subject closer to the verb is plural ("staff"), however, usage varies — but the original "were" is still commonly flagged as incorrect in CAPS assessments.' },
-
-  // PAPER 2 — Poetry
-  { id:'q7', grade:'G10+G11+G12', tag:'paper2_poetry', type:'passage', meta:'Grade 10–12 · Poetry analysis',
-    passage:'"I have eaten\nthe plums\nthat were in\nthe icebox\n\nand which\nyou were probably\nsaving\nfor breakfast\n\nForgive me\nthey were delicious\nso sweet\nand so cold"',
-    q:'This poem by William Carlos Williams is notable for its tone. Which best describes it?',
-    opts:['Deeply apologetic and remorseful','Playfully unapologetic, almost celebratory','Angry and confrontational','Sad and melancholic'],
-    ans:1, explain:'Despite the apology ("Forgive me"), the tone is playful and even gleeful — "they were delicious / so sweet / and so cold" lingers on the pleasure rather than the guilt. This is the poem\'s ironic tension.' },
-
-  { id:'q8', grade:'G10+G11+G12', tag:'paper2_poetry', type:'mc', meta:'Grade 10–12 · Poetic devices',
-    q:'What is the effect of enjambment in a poem?',
-    opts:['It creates a pause or break in the middle of a line.','It allows meaning or syntax to run from one line into the next, creating flow or tension.','It repeats a sound at the beginning of adjacent words.','It creates a regular, predictable rhythm in the poem.'],
-    ans:1, explain:'Enjambment is when a sentence or clause runs over a line break without pause. This can create momentum, ambiguity, or emphasise the word at the start of the next line.' },
-
-  // PAPER 2 — Novel
-  { id:'q9', grade:'G10+G11+G12', tag:'paper2_novel', type:'mc', meta:'Grade 10–12 · Novel study — narrative technique',
-    q:'A first-person narrator tells the story using "I". What is a KEY limitation of this narrative perspective?',
-    opts:['The reader gets very little information about the main character.','The narrator can only share what they personally experience, see, or know.','The story cannot include dialogue between characters.','First-person narration is less reliable than third-person narration.'],
-    ans:1, explain:'A first-person narrator is limited to their own perspective — they cannot reveal what other characters think, or what happens when they are absent. This creates intimacy but also potential bias (the unreliable narrator).' },
-
-  { id:'q10', grade:'G11+G12', tag:'paper2_novel', type:'mc', meta:'Grade 11–12 · Novel study — theme and conflict',
-    q:'In literary analysis, which of the following BEST defines "theme"?',
-    opts:['The main character\'s personality and background.','The sequence of events that make up the story.','A central idea or message explored throughout the text.','The setting or time period in which the story takes place.'],
-    ans:2, explain:'Theme is the underlying message or idea the author explores — such as justice, identity, power, or loss. It is not the same as plot (what happens) or character (who is involved).' },
-
-  // PAPER 2 — Drama
-  { id:'q11', grade:'G10+G11+G12', tag:'paper2_drama', type:'mc', meta:'Grade 10–12 · Drama — dramatic devices',
-    q:'What is dramatic irony?',
-    opts:['When a character says the opposite of what they mean.','When the audience knows something important that the character does not.','When two characters have conflicting goals or values.','When a play ends with an unexpected twist.'],
-    ans:1, explain:'Dramatic irony occurs when the audience has knowledge that the character lacks — creating tension, suspense, or dark humour. It is distinct from verbal irony (sarcasm) or situational irony.' },
-
-  { id:'q12', grade:'G11+G12', tag:'paper2_drama', type:'mc', meta:'Grade 11–12 · Drama — structure',
-    q:'In classical dramatic structure, what is the "denouement"?',
-    opts:['The opening of the play where characters and setting are introduced.','The point of highest tension and confrontation.','The resolution or untangling of the plot after the climax.','A scene where a character reveals their inner thoughts to the audience.'],
-    ans:2, explain:'The denouement (from French: "untying") is the final resolution — after the climax, where the conflict is resolved and loose ends are tied up. The introduction is the exposition; the soliloquy is when a character speaks inner thoughts aloud.' },
-
-  // PAPER 3 — Essay writing
-  { id:'q13', grade:'G10+G11+G12', tag:'paper3_essay', type:'mc', meta:'Grade 10–12 · Essay writing — argumentative',
-    q:'In an argumentative essay, what must a strong thesis statement do?',
-    opts:['State the topic of the essay without taking a position.','Present a clear, debatable claim that the essay will prove.','Summarise both sides of the argument equally.','Begin with a rhetorical question to engage the reader.'],
-    ans:1, explain:'A thesis statement for an argumentative essay must take a clear, specific position that can be argued and supported with evidence. It should not be neutral or merely descriptive.' },
-
-  { id:'q14', grade:'G10+G11+G12', tag:'paper3_essay', type:'mc', meta:'Grade 10–12 · Essay writing — narrative',
-    q:'Which of the following techniques would MOST effectively create suspense in a narrative essay?',
-    opts:['Listing the characters\' names and descriptions at the start.','Using a flashback to explain all events before the story begins.','Withholding key information while using sensory detail to build tension.','Writing in second person (you) throughout the essay.'],
-    ans:2, explain:'Suspense is created by delaying resolution — withholding information while building atmosphere through detail, short sentences, and sensory language keeps readers engaged and anxious about what comes next.' },
-
-  // PAPER 3 — Transactional writing
-  { id:'q15', grade:'G10+G11+G12', tag:'paper3_transact', type:'mc', meta:'Grade 10–12 · Transactional writing — register',
-    q:'You are writing a formal letter of complaint to a company. Which of the following openings is MOST appropriate?',
-    opts:['Hey, I\'m writing because I\'m really annoyed about your product.','I am writing to bring to your attention a serious concern regarding a recent purchase.','To Whom It May Concern, I want to tell you about my problem.','Dear Sir, just a quick note about something that happened.'],
-    ans:1, explain:'Formal letters use a professional register: impersonal, polite, and specific. "I am writing to bring to your attention..." is formal and purposeful. The others are too casual or vague.' },
-
-  { id:'q16', grade:'G11+G12', tag:'paper3_transact', type:'mc', meta:'Grade 11–12 · Transactional — newspaper report',
-    q:'A newspaper report begins with a "lead paragraph". What is the purpose of this paragraph?',
-    opts:['To give background context and historical information.','To answer the most important questions: who, what, when, where, why and how.','To introduce the journalist\'s personal opinion on the event.','To quote the most interesting person involved in the story.'],
-    ans:1, explain:'The lead (or lede) paragraph of a news report answers the five Ws and H — giving the reader the essential facts immediately. Background, quotes and opinion follow later in the article.' },
-
-  // ORAL
-  { id:'q17', grade:'G10+G11+G12', tag:'oral_speaking', type:'mc', meta:'Grade 10–12 · Oral skills',
-    q:'Which of the following is the MOST effective way to open a prepared speech?',
-    opts:['Apologise for your nerves and say you hope the audience will be patient.','Start with a striking question, statistic, or story that hooks the audience immediately.','Read your introduction word-for-word from your notes so it is accurate.','Tell the audience what you are going to say in the speech before you say it.'],
-    ans:1, explain:'A strong opening hooks the audience immediately. Beginning with an apology signals lack of confidence; reading from notes reduces impact; telling the audience what you\'ll say (signposting) can be useful but is less effective than a genuine hook.' },
-
-  // VOCAB / LANGUAGE IN CONTEXT
-  { id:'q18', grade:'G10+G11+G12', tag:'vocab_lang', type:'mc', meta:'Grade 10–12 · Vocabulary in context',
-    q:'"The politician\'s speech was deliberately ambiguous." What does ambiguous mean?',
-    opts:['Clear and direct, leaving no room for misunderstanding','Open to more than one interpretation; unclear or vague','Highly emotional and designed to provoke strong feelings','Persuasive and logically constructed'],
-    ans:1, explain:'Ambiguous means having more than one possible meaning, or being unclear. A deliberately ambiguous speech allows the speaker to appeal to different audiences or avoid commitment to a position.' },
-
-  { id:'q19', grade:'G11+G12', tag:'vocab_lang', type:'mc', meta:'Grade 11–12 · Formal register & academic vocabulary',
-    q:'Which sentence uses the MOST appropriate register for a formal essay?',
-    opts:['The main character\'s problems were basically about not fitting in with everyone around him.','The protagonist experiences alienation due to his inability to assimilate into the dominant social structures.','The guy in the story just couldn\'t fit in, which was really sad.','It was hard for the hero because society didn\'t want him around.'],
-    ans:1, explain:'Formal academic writing requires precise, impersonal vocabulary — "protagonist", "alienation", "assimilate", "dominant social structures" are appropriate for an English essay. The others are too informal or vague.' },
-
-  { id:'q20', grade:'G10+G11+G12', tag:'paper1_lang', type:'mc', meta:'Grade 10–12 · Figures of speech & effect',
-    q:'"The soldiers marched in, their boots whispering on the tiles." What device is used and what is its effect?',
-    opts:['Hyperbole — exaggerates the sound of the boots to create humour.','Personification — gives the boots a human quality, creating an eerie, quiet atmosphere.','Alliteration — the repeated "w" sound creates a rushing sense of speed.','Onomatopoeia — the word "whispering" directly imitates the sound of the boots.'],
-    ans:1, explain:'Personification attributes the human action of whispering to boots. The effect is to make the soldiers\' entry feel stealthy and unsettling — the soft word "whispering" contrasts with the military context.' }
+  { id:'q1', grade:'G10-12', tag:'grammar', type:'mc', meta:'Grade 10–12 · Sentence structure', q:'Which sentence is grammatically correct?', opts:['Although she studied hard, but she failed the exam.','Although she studied hard, she failed the exam.','She studied hard, although but she failed.','She failed, although she studied hard, however.'], ans:1, explain:'"Although" is a subordinating conjunction — it cannot be paired with "but" or "however". The correct sentence uses "although" alone to introduce the subordinate clause.' },
+  { id:'q2', grade:'G10-12', tag:'grammar', type:'mc', meta:'Grade 10–12 · Figures of speech', q:'Identify the figure of speech: "The silence was deafening."', opts:['Simile','Hyperbole','Oxymoron','Personification'], ans:2, explain:'An oxymoron combines two contradictory ideas — silence cannot literally be deafening. This contradiction creates emphasis and meaning.' },
+  { id:'q3', grade:'G10-12', tag:'grammar', type:'mc', meta:'Grade 10–12 · Tense', q:'Choose the correct form: "By the time she arrived, they ___ all the food."', opts:['already ate','had already eaten','have already eaten','were already eating'], ans:1, explain:'The past perfect ("had eaten") is used for an action completed before another past action. "By the time she arrived" signals this sequence.' },
+  { id:'q4', grade:'G10-12', tag:'grammar', type:'mc', meta:'Grade 10–12 · Punctuation', q:'Which sentence uses a semicolon correctly?', opts:['She loves reading; and she also enjoys writing.','She loves reading; she also enjoys writing.','She loves reading; because she enjoys stories.','She loves reading; but dislikes writing.'], ans:1, explain:'A semicolon joins two independent clauses without a conjunction. It cannot be used before "and", "but", or "because".' },
+  { id:'q5', grade:'G10-12', tag:'grammar', type:'mc', meta:'Grade 10–12 · Register', q:'Which sentence is most appropriate for a formal academic report?', opts:['The experiment went totally wrong and everything messed up.','The results of the experiment were inconclusive due to procedural errors.','We couldn\'t get the experiment to work, sorry about that.','The experiment had issues with the procedure stuff.'], ans:1, explain:'Formal writing requires precise, impersonal language. Option B uses objective, academic register appropriate for a report.' },
+  { id:'q6', grade:'G10-12', tag:'grammar', type:'mc', meta:'Grade 10–12 · Passive voice', q:'"The committee will announce the results tomorrow." Which correctly rewrites this in the passive voice?', opts:['The results will be announced by the committee tomorrow.','The results are announced by the committee tomorrow.','Tomorrow, the committee is announcing the results.','The results were announced by the committee.'], ans:0, explain:'Passive voice: the object becomes the subject and receives the action. The future tense "will announce" becomes "will be announced".' },
+  { id:'q7', grade:'G10-12', tag:'reading_comp', type:'passage', meta:'Grade 10–12 · Inference', passage:'In 2023, South Africa\'s youth unemployment rate surpassed 60%. Yet paradoxically, thousands of skilled positions remained unfilled. Employers cited a "skills mismatch" — young people had qualifications, but not the specific competencies industry demanded. Critics argued, however, that this narrative conveniently deflected from low wages and poor working conditions that made many jobs unattractive.', q:'What does "paradoxically" suggest about the unemployment situation?', opts:['Youth unemployment is increasing rapidly.','The situation contains a contradiction — high unemployment alongside unfilled jobs.','Employers are deliberately avoiding young workers.','The government has failed to address unemployment.'], ans:1, explain:'"Paradoxically" signals a contradiction or irony — high unemployment existing alongside unfilled positions is the central paradox the writer is highlighting.' },
+  { id:'q8', grade:'G10-12', tag:'reading_comp', type:'mc', meta:'Grade 10–12 · Author\'s tone', q:'Using the same passage — what is the author\'s attitude towards the "skills mismatch" argument?', opts:['Fully supportive — the author believes employers are right.','Neutral — the author presents both sides without opinion.','Sceptical — the author implies the argument may be self-serving.','Dismissive — the author rejects the argument entirely.'], ans:2, explain:'The word "conveniently" is a signal of the author\'s scepticism — it implies the skills mismatch argument is a convenient excuse that deflects from employers\' own failings.' },
+  { id:'q9', grade:'G10-12', tag:'reading_comp', type:'mc', meta:'Grade 10–12 · Vocabulary in context', q:'In the passage, what does "deflected from" mean?', opts:['Drew attention to','Turned attention away from','Solved the problem of','Contributed to'], ans:1, explain:'"Deflect" means to cause something to change direction. Here, the critics suggest the argument is used to divert attention away from wages and conditions.' },
+  { id:'q10', grade:'G10-12', tag:'literature', type:'mc', meta:'Grade 10–12 · Poetry', q:'"Hope is the thing with feathers / That perches in the soul." (Emily Dickinson) — What device is used?', opts:['Simile','Extended metaphor','Alliteration','Hyperbole'], ans:1, explain:'Dickinson uses an extended metaphor — hope is compared to a bird throughout the poem. Unlike a simile, no "like" or "as" is used; one thing IS another.' },
+  { id:'q11', grade:'G10-12', tag:'literature', type:'mc', meta:'Grade 10–12 · Drama', q:'What is the dramatic purpose of a soliloquy?', opts:['To give stage directions to the actors.','To allow a character to reveal their inner thoughts directly to the audience, unheard by other characters.','To summarise what happened in a previous scene.','To introduce a new character.'], ans:1, explain:'A soliloquy is a speech delivered alone on stage — the audience hears the character\'s true thoughts and feelings, creating dramatic irony when other characters remain unaware.' },
+  { id:'q12', grade:'G10-12', tag:'vocab', type:'mc', meta:'Grade 10–12 · Connotation', q:'"Slender" and "scrawny" both describe a thin person. What is the key difference?', opts:['Slender refers to height; scrawny refers to weight.','Slender has a positive connotation; scrawny has a negative connotation.','Scrawny is more formal than slender.','They are synonyms with no meaningful difference.'], ans:1, explain:'Connotation is the emotional or cultural association of a word. "Slender" suggests elegance; "scrawny" implies unhealthy thinness. Word choice shapes reader perception.' },
+  { id:'q13', grade:'G10-12', tag:'vocab', type:'mc', meta:'Grade 10–12 · Academic vocabulary', q:'"You must substantiate your argument with evidence." What does substantiate mean?', opts:['To weaken or disprove','To summarise briefly','To support or prove with evidence','To repeat in different words'], ans:2, explain:'"Substantiate" comes from the Latin "substantia" (substance/matter) — to give substance to a claim by backing it with evidence.' },
+  { id:'q14', grade:'G10-12', tag:'transactional', type:'mc', meta:'Grade 10–12 · Formal report', q:'Which feature is unique to a formal report and NOT found in a formal letter?', opts:['A date','Numbered headings and subheadings','A salutation (Dear Sir/Madam)','A closing paragraph'], ans:1, explain:'Formal reports use numbered headings and subheadings to organise information clearly. Letters use salutations and sign-offs; reports do not.' },
+  { id:'q15', grade:'G10-12', tag:'essay_writing', type:'mc', meta:'Grade 10–12 · Argumentative writing', q:'In an argumentative essay, why should you acknowledge the opposing view?', opts:['To show you agree with both sides equally.','To demonstrate awareness of counterarguments before refuting them — this strengthens your position.','To confuse the reader about your stance.','To meet word count requirements.'], ans:1, explain:'Acknowledging and then countering the opposing view (a "concession-refutation" move) shows critical thinking and makes your argument more credible and persuasive.' }
 ];
 
-// Self-rating sliders state
-let sliderVals = {};
-COMPONENTS.forEach(c => { sliderVals[c.key] = 5; });
-
-let state = { step:1, struggles:[], struggleNotes:{}, qIdx:0, qAnswers:[], qCorrect:0, sliderVals:{} };
-COMPONENTS.forEach(c => { state.sliderVals[c.key] = 5; });
+let state = { step:1, struggles:[], struggleNotes:{}, qIdx:0, qAnswers:[], qCorrect:0 };
 
 function goStep(n) {
   document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
   document.getElementById('step-'+n).classList.add('active');
   state.step=n;
-  const pcts = [4, 14, 27, 42, 56, 75, 90, 100];
-  document.getElementById('progress').style.width = pcts[n-1] + '%';
+  document.getElementById('progress').style.width=[5,28,52,72,88,100][n-1]+'%';
   window.scrollTo(0,0);
 }
 
@@ -500,102 +300,10 @@ function goNext(from) {
     const g=document.getElementById('grade').value;
     const hp=document.getElementById('header-grade');
     hp.textContent='Grade '+g; hp.style.display='';
-    goStep(2);
+    renderStrugglePicker(); goStep(2);
   } else if(from===2){
-    renderSliders(); goStep(3);
-  } else if(from===3){
-    // save all slider values (carousel may not have visited all - defaults already set)
-    COMPONENTS.forEach(c => {
-      const el = document.getElementById('slider-'+c.key);
-      if(el) state.sliderVals[c.key] = parseInt(el.value);
-    });
-    renderStrugglePicker(); goStep(4);
-  } else if(from===4){
-    state.qIdx=0; renderQuestion(); goStep(5);
+    state.qIdx=0; renderQuestion(); goStep(3);
   }
-}
-
-let carIdx = 0;
-
-function renderSliders(){
-  const track = document.getElementById('carousel-track');
-  const dotsWrap = document.getElementById('carousel-dots');
-  track.innerHTML = '';
-  dotsWrap.innerHTML = '';
-  carIdx = 0;
-
-  COMPONENTS.forEach((c, i) => {
-    const val = state.sliderVals[c.key] || 5;
-    const div = document.createElement('div');
-    div.className = 'scale-card';
-    div.innerHTML = `
-      <div class="scale-tag">${c.tag}</div>
-      <div class="scale-name">${c.label}</div>
-      <div class="scale-sub">${c.desc}</div>
-      <div class="slider-row">
-        <div class="slider-bubble" id="bubble-${c.key}">${val}</div>
-        <input type="range" id="slider-${c.key}" min="1" max="10" value="${val}" oninput="updateBubble('${c.key}',this.value)">
-      </div>
-      <div class="anchor-row"><span>1 — Struggling</span><span>10 — Very confident</span></div>
-      <div class="anchor-note">${c.anchor}</div>
-    `;
-    track.appendChild(div);
-
-    const dot = document.createElement('button');
-    dot.className = 'carousel-dot' + (i===0?' active':'');
-    dot.onclick = () => carGoTo(i);
-    dot.setAttribute('aria-label', 'Go to ' + c.label);
-    dotsWrap.appendChild(dot);
-  });
-
-  updateCarUI();
-}
-
-function carMove(dir){
-  // save current slider value before moving
-  const c = COMPONENTS[carIdx];
-  const el = document.getElementById('slider-'+c.key);
-  if(el) state.sliderVals[c.key] = parseInt(el.value);
-
-  const next = carIdx + dir;
-  if(next < 0 || next >= COMPONENTS.length) return;
-  carGoTo(next);
-}
-
-function carGoTo(idx){
-  carIdx = idx;
-  const track = document.getElementById('carousel-track');
-  track.style.transform = `translateX(-${idx * 100}%)`;
-  updateCarUI();
-}
-
-function updateCarUI(){
-  const total = COMPONENTS.length;
-  document.getElementById('carousel-counter').textContent = (carIdx+1) + ' / ' + total;
-  document.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active', i===carIdx));
-  document.getElementById('car-prev').disabled = carIdx === 0;
-  document.getElementById('car-prev').style.opacity = carIdx === 0 ? '0.35' : '1';
-  const isLast = carIdx === total - 1;
-  document.getElementById('car-next').textContent = isLast ? 'Done ✓' : 'Next →';
-  document.getElementById('car-next').onclick = isLast ? carFinish : () => carMove(1);
-  document.getElementById('slider-done-btn').style.display = isLast ? 'inline-flex' : 'none';
-}
-
-function carFinish(){
-  // save last slider
-  const c = COMPONENTS[carIdx];
-  const el = document.getElementById('slider-'+c.key);
-  if(el) state.sliderVals[c.key] = parseInt(el.value);
-  // show done button prominently
-  document.getElementById('slider-done-btn').style.display = 'inline-flex';
-}
-
-function updateBubble(key, val) {
-  const bubble = document.getElementById('bubble-'+key);
-  bubble.textContent = val;
-  bubble.classList.add('pop');
-  setTimeout(()=>bubble.classList.remove('pop'), 200);
-  state.sliderVals[key] = parseInt(val);
 }
 
 function renderStrugglePicker(){
@@ -635,11 +343,10 @@ function renderQuestion(){
   document.getElementById('quiz-step-ind').textContent='Question '+(state.qIdx+1)+' of '+QUESTIONS.length;
   document.getElementById('quiz-area').innerHTML='';
   document.getElementById('quiz-btns').style.display='none';
-  window.scrollTo(0,0);
   const card=document.createElement('div');
   card.className='card';
-  let html='<div class="quiz-meta">'+q.meta+' <span class="gtag">'+q.grade.replace(/\+/g,' + ')+'</span></div>';
-  if(q.passage) html+='<div class="passage">'+q.passage.replace(/\n/g,'<br>')+'</div>';
+  let html='<div class="quiz-meta">'+q.meta+' <span class="gtag">'+q.grade.replace('+',' + ')+'</span></div>';
+  if(q.passage) html+='<div class="passage">'+q.passage+'</div>';
   html+='<div class="quiz-q">'+q.q.replace(/\n/g,'<br>')+'</div>';
   if(q.type==='mc'||q.type==='passage'){
     html+='<div class="options">';
@@ -684,7 +391,7 @@ function answerFill(){
 
 function quizNext(){
   if(state.qIdx<QUESTIONS.length-1){state.qIdx++;renderQuestion();}
-  else{renderResults();goStep(6);}
+  else{renderResults();goStep(4);}
 }
 
 function renderResults(){
@@ -697,27 +404,35 @@ function renderResults(){
   const pct=Math.round(state.qCorrect/QUESTIONS.length*100);
   document.getElementById('quiz-score').textContent=state.qCorrect+'/'+QUESTIONS.length;
   document.getElementById('quiz-pct').textContent=pct+'% correct';
-  document.getElementById('areas-sub').textContent='out of '+COMPONENTS.length;
-
   const byTag={};
   state.qAnswers.forEach(a=>{if(!byTag[a.key])byTag[a.key]={c:0,t:0};byTag[a.key].t++;if(a.correct)byTag[a.key].c++;});
-
-  // count areas to work on
+  const flags=document.getElementById('flags');
+  flags.innerHTML='';
   let areasToWork=0;
   COMPONENTS.forEach(c=>{
     const qt=byTag[c.key];
     const qs=qt?Math.round(qt.c/qt.t*100):null;
-    const selfRating=state.sliderVals[c.key]||5;
     const flagged=state.struggles.includes(c.key);
-    if((qs!==null&&qs<50)||(selfRating<=3)) areasToWork++;
+    let level,title,detail;
+    if(qs!==null&&qs<50){
+      areasToWork++;
+      if(flagged){level='amber';title='Self-aware';detail=c.label+' — quiz '+qs+'%.'+(state.struggleNotes[c.key]?' You said: "'+state.struggleNotes[c.key]+'"':' You already knew this was a challenge — good self-knowledge.');}
+      else{level='red';title='Blind spot';detail=c.label+' — quiz '+qs+'%. You didn\'t flag this as a struggle — this is worth paying attention to.';}
+    } else if(flagged){
+      level='amber';title='You flagged this';detail=c.label+(qs!==null?' — quiz '+qs+'%. Your score suggests you know more than you think.':' — no quiz questions for this area.'+(state.struggleNotes[c.key]?' You said: "'+state.struggleNotes[c.key]+'"':''));
+    } else {
+      level='ok';title='On track';detail=c.label+(qs!==null?' — quiz '+qs+'%.':'');
+    }
+    const d=document.createElement('div');
+    d.className='flag-item '+level;
+    d.innerHTML='<div class="flag-dot"></div><div><span class="flag-name">'+title+': </span><span class="flag-detail">'+detail+'</span></div>';
+    flags.appendChild(d);
   });
   document.getElementById('areas-to-work').textContent=areasToWork;
-
-  // Quiz bar chart
   new Chart(document.getElementById('quiz-bar').getContext('2d'),{
     type:'bar',
     data:{
-      labels:COMPONENTS.map(c=>c.tag+': '+c.label.substring(0,28)+(c.label.length>28?'…':'')),
+      labels:COMPONENTS.map(c=>c.tag),
       datasets:[{
         label:'Quiz score %',
         data:COMPONENTS.map(c=>{const q=byTag[c.key];return q?Math.round(q.c/q.t*100):null;}),
@@ -730,87 +445,12 @@ function renderResults(){
       indexAxis:'y',
       scales:{
         x:{min:0,max:100,ticks:{callback:v=>v+'%',font:{size:11}},grid:{color:'rgba(0,0,0,0.06)'}},
-        y:{ticks:{font:{size:10,family:'Rethink Sans'}},grid:{display:false}}
+        y:{ticks:{font:{size:11,family:'Rethink Sans'}},grid:{display:false}}
       },
       plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.raw===null?'No questions':ctx.raw+'%'}}},
       responsive:true
     }
   });
-
-  // Comparison chart: self-rating vs quiz
-  const quizScores = COMPONENTS.map(c=>{const q=byTag[c.key];return q?Math.round(q.c/q.t*10):null;});
-  const selfScores = COMPONENTS.map(c=>state.sliderVals[c.key]||5);
-  new Chart(document.getElementById('compare-bar').getContext('2d'),{
-    type:'bar',
-    data:{
-      labels:COMPONENTS.map(c=>c.tag),
-      datasets:[
-        { label:'Self-rating (out of 10)', data:selfScores, backgroundColor:'rgba(0,0,0,0.15)', borderRadius:4, borderSkipped:false },
-        { label:'Quiz score (scaled to 10)', data:quizScores, backgroundColor:quizScores.map(s=>s===null?'#e6e6e6':s<5?'#BF1717':'#111111'), borderRadius:4, borderSkipped:false }
-      ]
-    },
-    options:{
-      indexAxis:'y',
-      scales:{
-        x:{min:0,max:10,ticks:{font:{size:11}},grid:{color:'rgba(0,0,0,0.06)'}},
-        y:{ticks:{font:{size:10,family:'Rethink Sans'}},grid:{display:false}}
-      },
-      plugins:{legend:{display:true,labels:{font:{size:11,family:'Rethink Sans'}}},tooltip:{callbacks:{label:ctx=>ctx.raw===null?'No data':ctx.raw+'/10'}}},
-      responsive:true
-    }
-  });
-
-  // Build flags
-  const flags=document.getElementById('flags');
-  flags.innerHTML='';
-  COMPONENTS.forEach(c=>{
-    const qt=byTag[c.key];
-    const qs=qt?Math.round(qt.c/qt.t*100):null;
-    const selfRating=state.sliderVals[c.key]||5;
-    const flagged=state.struggles.includes(c.key);
-    let level,title,detail;
-
-    const quizWeak = qs!==null&&qs<50;
-    const selfWeak = selfRating<=3;
-    const selfHigh = selfRating>=7;
-    const quizGood = qs!==null&&qs>=70;
-
-    if(quizWeak&&selfWeak){
-      level='red'; title='Priority area';
-      detail=c.label+' — quiz '+qs+'%, self-rating '+selfRating+'/10. Both measures flag this as a significant challenge. This needs focused attention.'+(state.struggleNotes[c.key]?' You said: "'+state.struggleNotes[c.key]+'"':'');
-    } else if(quizWeak&&selfHigh){
-      level='red'; title='Blind spot';
-      detail=c.label+' — quiz '+qs+'%, but you rated yourself '+selfRating+'/10. Your confidence may be higher than your current performance suggests — this is worth paying close attention to.';
-    } else if(quizWeak){
-      level='red'; title='Needs work';
-      detail=c.label+' — quiz '+qs+'%.'+(flagged?' You flagged this yourself — good self-awareness.'+'.':(state.struggleNotes[c.key]?' You said: "'+state.struggleNotes[c.key]+'"':' Make this a priority.'));
-    } else if(selfWeak&&quizGood){
-      level='amber'; title='More confident than you think';
-      detail=c.label+' — quiz '+qs+'%, but you rated yourself only '+selfRating+'/10. Your quiz result suggests more competence than your self-rating — you may be underestimating yourself here.';
-    } else if(flagged){
-      level='amber'; title='You flagged this';
-      detail=c.label+(qs!==null?' — quiz '+qs+'%.'+(qs>=50?' Your score is reasonable — this may be a confidence issue more than a knowledge gap.':' Worth working on.'):'.')+(state.struggleNotes[c.key]?' You said: "'+state.struggleNotes[c.key]+'"':'');
-    } else {
-      level='ok'; title='On track';
-      detail=c.label+(qs!==null?' — quiz '+qs+'%.'+(selfRating?' Self-rating '+selfRating+'/10.':''):'');
-    }
-
-    const d=document.createElement('div');
-    d.className='flag-item '+level;
-    d.innerHTML='<div class="flag-dot"></div><div><span class="flag-name">'+title+': </span><span class="flag-detail">'+detail+'</span></div>';
-    flags.appendChild(d);
-  });
-
-  // Setwork summary
-  const novel=document.getElementById('sw-novel').value.trim();
-  const drama=document.getElementById('sw-drama').value.trim();
-  const poetry=document.getElementById('sw-poetry').value.trim();
-  const swDiv=document.getElementById('setwork-summary');
-  swDiv.innerHTML='<div style="display:flex;flex-direction:column;gap:10px;">'
-    +(novel?'<div><span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);">Novel</span><br><span style="font-size:14px;font-weight:600;color:var(--black);">'+novel+'</span></div>':'<div style="font-size:13px;color:var(--text3);">No novel entered.</div>')
-    +(drama?'<div><span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);">Drama</span><br><span style="font-size:14px;font-weight:600;color:var(--black);">'+drama+'</span></div>':'<div style="font-size:13px;color:var(--text3);">No drama/play entered.</div>')
-    +(poetry?'<div><span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);">Poetry</span><br><span style="font-size:14px;font-weight:600;color:var(--black);">'+poetry+'</span></div>':'<div style="font-size:13px;color:var(--text3);">No poetry collection entered.</div>')
-    +'</div>';
 }
 
 const SUPA_URL='https://whiogsuokmnnryakcxig.supabase.co';
@@ -820,76 +460,31 @@ const spClient=window.supabase.createClient(SUPA_URL,SUPA_KEY);
 async function saveResults(){
   const byTag={};
   state.qAnswers.forEach(a=>{if(!byTag[a.key])byTag[a.key]={correct:0,total:0};byTag[a.key].total++;if(a.correct)byTag[a.key].correct++;});
-  try {
-    const {error}=await spClient.from('english_diagnostic_results_fet').insert({
-      first_name:document.getElementById('fname').value.trim(),
-      last_name:document.getElementById('sname').value.trim(),
-      grade:document.getElementById('grade').value,
-      term:document.getElementById('term').value,
-      school:document.getElementById('tcode').value,
-      last_term_mark:document.getElementById('last-mark').value.trim(),
-      mark_feeling:document.getElementById('mark-feeling').value,
-      setwork_novel:document.getElementById('sw-novel').value.trim(),
-      setwork_drama:document.getElementById('sw-drama').value.trim(),
-      setwork_poetry:document.getElementById('sw-poetry').value.trim(),
-      quiz_correct:state.qCorrect,
-      quiz_total:QUESTIONS.length,
-      quiz_by_tag:byTag,
-      self_ratings:state.sliderVals,
-      struggles:state.struggles,
-      struggle_notes:state.struggleNotes
-    });
-    const banner=document.getElementById('save-banner');
-    const icon=document.getElementById('save-icon');
-    const title=document.getElementById('save-title');
-    const detail=document.getElementById('save-detail');
-    if(error){
-      banner.className='save-banner error show';
-      icon.textContent='!';
-      title.textContent='Results could not be saved';
-      detail.textContent='Don\'t worry — your teacher can still see your results on screen. Please let them know there was a saving issue.';
-      console.error('Supabase save error:',error);
-    } else {
-      banner.className='save-banner show';
-      icon.textContent='✓';
-      const name=document.getElementById('fname').value.trim();
-      title.textContent=(name?name+'\'s results saved':'Results saved')+' successfully';
-      detail.textContent='Your teacher can now see your diagnostic results and will use them to plan support for you.';
-    }
-  } catch(err){
-    console.error('Save error:',err);
-    const banner=document.getElementById('save-banner');
-    banner.className='save-banner error show';
-    document.getElementById('save-icon').textContent='!';
-    document.getElementById('save-title').textContent='Results could not be saved';
-    document.getElementById('save-detail').textContent='Please let your teacher know — your results are still visible on screen.';
-  }
+  const {error}=await spClient.from('fet_diagnostic_results').insert({
+    first_name:document.getElementById('fname').value.trim(),
+    last_name:document.getElementById('sname').value.trim(),
+    grade:document.getElementById('grade').value,
+    term:document.getElementById('term').value,
+    school:document.getElementById('tcode').value,
+    quiz_correct:state.qCorrect,
+    quiz_total:QUESTIONS.length,
+    quiz_by_tag:byTag,
+    struggles:state.struggles,
+    struggle_notes:state.struggleNotes
+  });
+  if(error) console.error('Supabase save error:',error);
 }
 
 function getResultsSummary(){
   const name=document.getElementById('fname').value.trim()+' '+document.getElementById('sname').value.trim();
-  const grade=document.getElementById('grade').value;
-  const school=document.getElementById('tcode').value;
-  const novel=document.getElementById('sw-novel').value.trim();
-  const drama=document.getElementById('sw-drama').value.trim();
-  const poetry=document.getElementById('sw-poetry').value.trim();
-  const lastMark=document.getElementById('last-mark').value.trim();
-  const markFeeling=document.getElementById('mark-feeling').value;
-  const lines=['Student: '+name+', Grade: '+grade+', School: '+school+(lastMark?', Last term mark: '+lastMark+'%':'')+(markFeeling?', Feeling about mark: '+markFeeling:'')];
-  if(novel) lines.push('Setwork Novel: '+novel);
-  if(drama) lines.push('Setwork Drama: '+drama);
-  if(poetry) lines.push('Setwork Poetry: '+poetry);
+  const lines=['Student: '+name+', Grade: '+document.getElementById('grade').value+', School: '+document.getElementById('tcode').value];
   const byTag={};
   state.qAnswers.forEach(a=>{if(!byTag[a.key])byTag[a.key]={c:0,t:0};byTag[a.key].t++;if(a.correct)byTag[a.key].c++;});
-  COMPONENTS.forEach(c=>{
-    const q=byTag[c.key];
-    const selfR=state.sliderVals[c.key];
-    lines.push(c.label+': quiz '+(q?Math.round(q.c/q.t*100)+'%':'no data')+', self-rating '+selfR+'/10');
-  });
+  COMPONENTS.forEach(c=>{const q=byTag[c.key];lines.push(c.label+': '+(q?Math.round(q.c/q.t*100)+'%':'no data'));});
   lines.push('Quiz total: '+state.qCorrect+'/'+QUESTIONS.length+' ('+Math.round(state.qCorrect/QUESTIONS.length*100)+'%)');
-  if(state.struggles.length) lines.push('Flagged as struggling: '+state.struggles.map(k=>COMPONENTS.find(c=>c.key===k)?.label).join(', '));
+  if(state.struggles.length) lines.push('Flagged: '+state.struggles.map(k=>COMPONENTS.find(c=>c.key===k)?.label).join(', '));
   const notes=Object.entries(state.struggleNotes).filter(([,v])=>v).map(([k,v])=>COMPONENTS.find(c=>c.key===k)?.label+': "'+v+'"').join('; ');
-  if(notes) lines.push('Student notes: '+notes);
+  if(notes) lines.push('Notes: '+notes);
   return lines.join(' | ');
 }
 </script>
